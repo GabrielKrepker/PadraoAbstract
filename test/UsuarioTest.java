@@ -3,7 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class UsuarioTest {
     @Test
-    public void criarPlaystation() {
+    void criarPlaystation() {
         IFabricaAbstrata fabrica = new FabricaPlaystation();
         Usuario usuario = new Usuario(fabrica);
 
@@ -12,11 +12,20 @@ public class UsuarioTest {
     }
 
     @Test
-    public void criarXbox() {
+    void criarXbox() {
         IFabricaAbstrata fabrica = new FabricaXbox();
         Usuario usuario = new Usuario(fabrica);
 
         assertEquals("Controle Xbox", usuario.usarControle());
         assertEquals("Jogo de Xbox", usuario.jogar());
+    }
+
+    @Test
+    void criarXboxPlay() {
+        IControle controle = new ControleXbox();
+        IJogo jogo = new JogoPlaystation();
+
+        assertEquals("Controle Xbox", controle.usar());
+        assertEquals("Jogo de Playstation", jogo.jogar());
     }
 }
